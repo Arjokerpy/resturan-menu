@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>رستوران رویال: طعم برتری</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /*RESET & BASE*/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            direction: rtl;
+            background: #111;
+            color: #f8f7f4;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            min-height: 60vh;
+            background: linear-gradient(300deg, rgba(27,23,36,0.92) 65%, rgba(240,200,80,0.10)), url('./Ym4dbBVNC1dT.jpg') left center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 4rem 7vw 4rem 2vw;
+            position: relative;
+            animation: fade-in 1s;
+        }
+        .hero-content {
+            z-index: 1;
+            text-align: right;
+            max-width: 500px;
+            margin-left: auto;
+            animation: slide-in-right 1.2s;
+        }
+        .hero-title {
+            font-size: 2.6rem;
+            color: #e5c769;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 3px 18px #000, 0 0 1px #efefef8a;
+        }
+        .hero-subtext {
+            font-size: 1.2rem;
+            color: #fffbe8;
+            margin-bottom: 2.2rem;
+        }
+        .btn-menu {
+            padding: 0.9rem 2.2rem;
+            border: none;
+            border-radius: 32px;
+            background: linear-gradient(92deg, #b89d47 0%, #7f6a1e 100%);
+            color: #211d14;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 12px #2226;
+            transition: transform 0.2s;
+            animation: fade-in-btn 1.8s;
+        }
+        .btn-menu:hover {
+            transform: scale(1.07);
+        }
+        .hero::before {
+            content: "";
+            display: block;
+            position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+            background: rgba(14, 13, 11, 0.38);
+            z-index: 0;
+        }
+
+        @keyframes fade-in { from{ opacity:0;} to {opacity: 1;} }
+        @keyframes fade-in-btn { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes slide-in-right { from{ opacity:0; transform:translateX(60px);} to{opacity:1; transform:translateX(0);} }
+
+        /* MENU SECTION */
+        .menu-section {
+            background: repeating-linear-gradient(135deg, #1c1a16, #181716 20px, #191818 40px, #191919 60px) fixed;
+            border-top: 5px solid #bfa04f33;
+            padding: 3.5rem 4vw 3rem 4vw;
+            box-shadow: 0px 1px 16px #0c082255;
+        }
+        .menu-title {
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: 700;
+            color: #d6bb77;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 6px #211a0e33;
+        }
+        .menu-categories {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .menu-category {
+            background: linear-gradient(130deg, #161513 60%, #2b2923 100%);
+            border-radius: 26px;
+            min-width: 290px;
+            box-shadow: 0 2px 18px #1d1b1b28;
+            padding: 2rem 2.3rem 2rem 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #c7a14014;
+            animation: slide-fade-in 1s;
+            transition: background 0.2s;
+        }
+        .menu-category:hover {
+            background: linear-gradient(130deg,#2b2923 60%, #bfa04f20 100%);
+        }
+        .category-title {
+            font-size: 1.45rem;
+            color: #e5c769;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .menu-items {
+            list-style: none;
+            padding-right: 0;
+        }
+        .menu-item {
+            margin-bottom: 1.4rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #19171255;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .item-name {
+            font-size: 1.08rem;
+            color: #fffacc;
+            font-weight: 600;
+        }
+        .item-desc {
+            font-size: 0.97rem;
+            color: #cab06e;
+            margin-right: 12px;
+            margin-left: 0;
+        }
+        .item-price {
+            font-size: 1.1rem;
+            color: #d8af45;
+            font-weight: 700;
+            margin-left: 3px;
+            text-shadow: 0 0 8px #11161266;
+        }
+        @keyframes slide-fade-in {
+            from {opacity: 0;transform: translateY(45px);}
+            to {opacity: 1;transform: translateY(0);}
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            background: #171718;
+            padding: 2.8rem 4vw 1.8rem 4vw;
+            color: #eed488;
+            border-top: 2px solid #bfa04f55;
+            box-shadow: 0 -1px 18px #10101044;
+            animation: fade-in 1s;
+        }
+        .contact-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            color: #e5c769;
+            margin-bottom: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .contact-details-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .contact-info, .contact-map {
+            background: #191818e9;
+            padding: 1.4rem 1.7rem 1.4rem 1.2rem;
+            border-radius: 22px;
+            min-width: 260px;
+            box-shadow: 0 1px 7px #1c12084e;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info {
+            flex: 1 1 210px;
+            max-width: 350px;
+            color: #ffe7ad;
+            font-size: 1.05rem;
+        }
+        .contact-map {
+            flex: 2 1 300px;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .map-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #282522 linear-gradient(120deg,#96824a33 20%, #282522 80%);
+            border-radius: 16px;
+            border: 1.5px dashed #bfa04fa5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #bfa04f;
+            font-size: 1.13rem;
+            font-weight: 600;
+            margin-bottom: .9rem;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #131313;
+            color: #dac482;
+            text-align: center;
+            padding: 2.8rem 4vw 1.4rem 4vw;
+            position: relative;
+            border-top: 2px solid #c7a04025;
+        }
+        .footer-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .footer-credit {
+            font-size: 1rem;
+            color: #bfa04f;
+            margin-bottom: .3rem;
+        }
+        .footer-qr {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .4rem;
+        }
+        .qr-placeholder {
+            width: 90px;
+            height: 90px;
+            background: repeating-linear-gradient(-45deg, #222 0 7px, #d7b95a19 7px 14px);
+            border: 2.5px dashed #e5c769;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #bfa04f;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: .3rem;
+        }
+        .qr-label {
+            color: #ebce63;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+        
+        /* BUTTON VISUAL FOR MOBILES */
+        .btn-menu {
+            display: inline-block;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 990px) {
+            .menu-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            .menu-category {
+                width: 100%;
+                max-width: 600px;
+            }
+            .contact-details-wrap {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-flex {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+            .hero {
+                padding-right: 2vw;
+            }
+        }
+        @media (max-width: 700px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .menu-category {
+                padding: 1.3rem 1.3rem;
+                min-width: 210px;
+            }
+            .category-title {
+                font-size: 1.19rem;
+            }
+        }
+        @media (max-width: 530px) {
+            body {
+                font-size: 0.98rem;
+            }
+            .hero {
+                min-height: 43vh;
+                padding: 2.5rem 5vw 1.2rem 1vw;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .btn-menu {
+                padding: 0.7rem 1.7rem;
+                font-size: 1rem;
+            }
+            .menu-title {
+                font-size: 1.4rem;
+            }
+            .menu-category {
+                padding: 1.2rem 0.9rem;
+            }
+            .contact-info,
+            .contact-map {
+                padding: 1rem 0.8rem 1rem 0.7rem;
+            }
+        }
+
+        /* SMOOTH SCROLL ANIMATION FOR SECTIONS */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* PRINT MODE */
+        @media print {
+            body, html {
+                background: #fff !important;
+                color: #333 !important;
+                font-family: Tahoma, Arial, sans-serif !important;
+            }
+            .hero,
+            .btn-menu,
+            footer,
+            .map-placeholder,
+            .contact-title,
+            .footer-credit,
+            .footer-qr,
+            .contact-section .contact-map {
+                display: none !important;
+                height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .menu-section {
+                background: #fff !important;
+                color: #222 !important;
+                box-shadow: none !important;
+                padding-top: 2rem !important;
+            }
+            .menu-title {
+                color: #222 !important;
+                text-shadow: none !important;
+            }
+            .menu-category {
+                background: #fff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0.2rem 1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .category-title {
+                color: #222 !important;
+            }
+            .menu-items {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.2rem 1rem;
+                margin-bottom: 0.6rem;
+            }
+            .menu-item {
+                border-bottom: none !important;
+                color: #222 !important;
+                font-size: 1.03rem !important;
+                padding-bottom: 0.25rem !important;
+                margin-bottom: 0 !important;
+            }
+            .item-name,
+            .item-desc,
+            .item-price {
+                color: #222 !important;
+                font-weight: 500 !important;
+                text-shadow: none !important;
+            }
+            .contact-section {
+                color: #222 !important;
+                background: #fff !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">رستوران رویال: طعم برتری</h1>
+            <p class="hero-subtext">سفر به دنیای طعم‌های اصیل ایرانی و بین‌المللی، با محیطی مدرن و خدمات مجلل</p>
+            <a href="#menu"><button class="btn-menu">مشاهده منو</button></a>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section fade-section" id="menu">
+        <div class="menu-title">منوی ما</div>
+        <div class="menu-categories">
+            <!-- Iranian Category -->
+            <div class="menu-category">
+                <div class="category-title">غذاهای ایرانی</div>
+                <ul class="menu-items">
+                    <li class="menu-item"><span class="item-name">چلو کباب سلطانی</span> <span class="item-desc">ترکیب کوبیده و برگ، همراه برنج زعفرانی</span> <span class="item-price">۴۵۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">زرشک پلو با مرغ</span> <span class="item-desc">مرغ تازه با برنج ایرانی و زعفران</span> <span class="item-price">۲۸۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">قرمه سبزی</span> <span class="item-desc">با گوشت گوسفند و سبزی تازه</span> <span class="item-price">۲۹۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">باقالی پلو با ماهیچه</span> <span class="item-desc">برنج با باقالی و ماهیچه بره</span> <span class="item-price">۴۶۰٬۰۰۰ تومان</span></li>
+                </ul>
+            </div>
+            <!-- International Category -->
+            <div class="menu-category">
+                <div class="category-title">غذاهای بین‌المللی</div>
+                <ul class="menu-items">
+                    <li class="menu-item"><span class="item-name">بیف استراگانف</span> <span class="item-desc">گوشت و قارچ با سس خامه</span> <span class="item-price">۳۷۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">پاستا آلفردو</span> <span class="item-desc">پاستا با سینه مرغ و سس مخصوص</span> <span class="item-price">۲۶۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">چیکن برگر ویژه</span> <span class="item-desc">سینه مرغ سوخاری با پنیر</span> <span class="item-price">۲۲۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">پیتزا چهار فصل</span> <span class="item-desc">چند نوع پنیر و سبزیجات تازه</span> <span class="item-price">۲۵۰٬۰۰۰ تومان</span></li>
+                </ul>
+            </div>
+            <!-- Desserts Category -->
+            <div class="menu-category">
+                <div class="category-title">دسرها</div>
+                <ul class="menu-items">
+                    <li class="menu-item"><span class="item-name">بستنی سنتی زعفرانی</span> <span class="item-desc">زعفران و خامه</span> <span class="item-price">۸۰٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">پودینگ کارامل</span> <span class="item-desc">کارامل، شیر و خامه</span> <span class="item-price">۹۵٬۰۰۰ تومان</span></li>
+                    <li class="menu-item"><span class="item-name">چیزکیک شکلاتی</span> <span class="item-desc">پنیر خامه‌ای با شکلات تلخ</span> <span class="item-price">۱۰۰٬۰۰۰ تومان</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section fade-section" id="contact">
+        <div class="contact-title">ارتباط با ما</div>
+        <div class="contact-details-wrap">
+            <div class="contact-info">
+                <div style="margin-bottom:1em;">
+                    <b>ساعات کاری:</b><br>
+                    هر روز: ۱۲ ظهر تا ۱۱ شب
+                </div>
+                <div>
+                    <b>آدرس:</b><br>
+                    تهران، خیابان ولیعصر، بین خیابان طالقانی و زرتشت، پلاک ۱۲۳
+                </div>
+            </div>
+            <div class="contact-map">
+                <div class="map-placeholder">
+                    <span>نمای نقشه (جای‌گذاری)</span>
+                </div>
+                <span style="font-size:0.98rem;color:#e3ba52;align-self:flex-end;">تقاطع ولیعصر و طالقانی</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-flex">
+            <div class="footer-credit">
+                © ۱۴۰۳ رستوران رویال  |  طراحی حرفه‌ای وب
+            </div>
+            <div class="footer-qr">
+                <div class="qr-placeholder">
+                    QR<br>Code
+                </div>
+                <div class="qr-label">
+                    برای به‌روزرسانی دیجیتال اسکن کنید
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth fade-in animation for sections on scroll
+        function fadeInOnScroll() {
+            var fadeElems = document.querySelectorAll('.fade-section');
+            fadeElems.forEach(function(el){
+                var rect = el.getBoundingClientRect();
+                if(rect.top <= window.innerHeight * 0.88){
+                    el.classList.add('visible');
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+
+        // Smooth scroll anchor
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+            anchor.addEventListener('click', function(e){
+                var id = this.getAttribute('href').slice(1);
+                var target = document.getElementById(id);
+                if(target){
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
